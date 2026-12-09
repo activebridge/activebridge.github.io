@@ -2,14 +2,14 @@
   {
     "@context": "https://schema.org",
     "@type": "Article",
-    "headline": "{{ page.title }}",
-    "description": "{{ page.description }}",
+    "headline": {{ page.title | jsonify }},
+    "description": {{ page.description | jsonify }},
     "datePublished": "{{ page.date | date: '%Y-%m-%d' }}",
     "dateModified": "{{ page.date-modified | date: '%Y-%m-%d' }}",
     "author": {
       "@type": "Person",
-      "name": "{{ page.author }}",
-      "url": "{{ page.author-url }}"
+      "name": {{ page.author | jsonify }},
+      "url": {{ page.author-url | jsonify }}
     },
     "publisher": {
       "@type": "Organization",
@@ -54,7 +54,7 @@
       {
         "@type": "ListItem",
         "position": 3,
-        "name": "{{ page.title }}",
+        "name": {{ page.title | jsonify }},
         "item": "{{ page.url | prepend: site.baseurl | prepend: site.url }}"
       }
     ]
